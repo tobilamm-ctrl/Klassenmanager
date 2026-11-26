@@ -626,7 +626,7 @@
   .adv-q .adv-o.on { background: #f59e0b; border-color: #f59e0b; color: #fff; } .adv-q .row button { font-size: .85em; } .adv-q .hint { font-size: .75em; }
   .adv-sol { margin-top: .6em; padding: .6em .8em; border-radius: .6em; background: #ecfdf5; border: 1px solid #a7f3d0; } .adv-sol button { font-size: .8em; margin-top: .3em; }
   #advDlg .cdlg { width: 760px; max-height: calc(100vh - 32px); overflow: auto; user-select: auto; }
-  .adv-ed-gen { display: grid; grid-template-columns: 2fr 1.4fr 1fr 1fr; gap: 8px; }
+  .adv-ed-gen { display: grid; grid-template-columns: 2fr 1.4fr 1fr 1fr 1fr; gap: 8px; }
   .adv-ed-doors { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; }
   .adv-ed-d { padding: 6px 0; font-weight: 800; border-style: dashed; color: #9ca3af; } .adv-ed-d.f { border-style: solid; color: #1f6b52; background: #ecfdf5; } .adv-ed-d.on { background: #9f1d2b; border-color: #9f1d2b; color: #fff; }
   .adv-ed-door { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 12px; background: #fafaf7; border: 1px solid #e5e7eb; }
@@ -1946,7 +1946,7 @@
             <p class="hint" style="margin:2px 0 0">Jede Änderung wird sofort im Speicher dieser App auf dem iPad abgelegt und beim nächsten Start wieder geladen – ohne Datei. Die Daten verlassen das Gerät nicht. Mit „📤 Als Datei sichern“ machst du eine Sicherung (z. B. für den PC). Ausschalten löscht den Speicher der App auf diesem Gerät.</p>
           </div>
           <p class="hint">Eine Datei enthält alle Klassen mit Schülern, Regeln, Räumen, Verlauf und Diensten. Für „Zuletzt verwendet“ merkt sich der Browser nur die Verweise auf die Dateien, nicht deren Inhalt.</p>
-          <p class="hint" style="margin:0">Version 2026-12-24</p>
+          <p class="hint" style="margin:0">Version 2026-12-25</p>
         </div>
       </details>
       <details class="card" open id="bkCard">
@@ -11210,6 +11210,7 @@ const ADV_K = { story: ['📖', 'Geschichte'], riddle: ['🧩', 'Rätsel'], quiz
 ui.adv = {};
 const advOf = (c = cls()) => (c && c.adv) || null;
 const advDate = (a, n) => addDays(a.from, n - 1);
+const advPre = a => a.pre || addDays(a.from, -7);   // ab diesem Tag erscheint der Reiter (noch ohne offene Türchen)
 const advFree = d => weekdayIdx(new Date(d + 'T00:00')) >= 5 || !!freeDay(d);
 // Text des Türchens mit dem Zweig der Abstimmung: { intro, text }
 function advResolve(a, n) {
@@ -11236,14 +11237,14 @@ function advVisible(a, n, t) {
   return ds < t || advFree(ds) || !!(a.opened || {})[n];
 }
 function advPayload(c) {
-  const a = advOf(c), t = todayStr(); if (!a || !a.show || t < a.from || t > a.to) return null;
+  const a = advOf(c), t = todayStr(); if (!a || !a.show || t < advPre(a) || t > a.to) return null;
   const ds = [];
   for (let n = 1; n <= 24; n++) {
     if (!advVisible(a, n, t)) continue;
     const d = a.doors[n], r = advResolve(a, n), past = advDate(a, n) < t;
     ds.push([n, d.k || 'story', d.title || '', r.intro, r.text, d.letter || '', d.opts && d.opts.length ? d.opts : 0, Number.isInteger(d.chosen) ? d.chosen : -1, d.q || '', past || (a.solOpen || {})[n] ? d.sol || '' : '']);
   }
-  return { t: a.title || 'Adventskalender', w: (a.word || '').length, to: a.to, ds };
+  return { t: a.title || 'Adventskalender', w: (a.word || '').length, to: a.to, from: a.from, ds };   // vor dem Start: Reiter mit geschlossenen Türchen
 }
 function advSetup(tpl) {
   change(() => { const c = cls(); c.adv = tpl ? JSON.parse(JSON.stringify(ADV_TPL)) : { title: 'Adventskalender', from: (new Date().getFullYear()) + '-12-01', to: (new Date().getFullYear()) + '-12-31', show: false, word: '', doors: {} }; });
@@ -11326,8 +11327,9 @@ function renderAdvDlg() {
       <label class="nc-name">Titel<input data-ag="title" value="${esc(a.title || '')}"></label>
       <label class="nc-name">Lösungswort<input data-ag="word" value="${esc(a.word || '')}" placeholder="z. B. LICHTERZAUBER"></label>
       <label class="nc-name">Türchen 1 am<input type="date" data-ag="from" value="${esc(a.from)}"></label>
-      <label class="nc-name">sichtbar bis<input type="date" data-ag="to" value="${esc(a.to)}"></label></div>
-    <label class="chk"><input type="checkbox" data-ag="show"${a.show ? ' checked' : ''}> 📲 Im Hausaufgabenheft der Schüler zeigen <span class="hint">– an Schultagen erst, wenn du das Türchen an der Tafel geöffnet hast; Wochenende/Ferien von selbst</span></label>
+      <label class="nc-name">sichtbar bis<input type="date" data-ag="to" value="${esc(a.to)}"></label>
+      <label class="nc-name">Reiter schon ab<input type="date" data-ag="pre" value="${esc(advPre(a))}" title="Ab diesem Tag sehen die Kinder den Kalender mit geschlossenen Türchen und einem Countdown"></label></div>
+    <label class="chk"><input type="checkbox" data-ag="show"${a.show ? ' checked' : ''}> 📲 Im Hausaufgabenheft der Schüler zeigen <span class="hint">– ab „Reiter schon ab“ mit geschlossenen Türchen; an Schultagen öffnet ein Türchen erst, wenn du es an der Tafel geöffnet hast; Wochenende/Ferien von selbst</span></label>
     <div class="adv-ed-doors">${doors}</div>
     <div class="adv-ed-door">
       <div class="row" style="flex-wrap:wrap"><b>Türchen ${n} · ${esc(fmtDW(ds))}${advFree(ds) ? ' · daheim' : ' · an der Tafel'}</b><span class="spacer"></span>
