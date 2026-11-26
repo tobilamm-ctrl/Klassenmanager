@@ -597,6 +597,42 @@
   .sy-stu label { font-size: .85rem; font-weight: 400; } .sy-stu label.out { opacity: .5; text-decoration: line-through; }
   #syArchSt { font-size: .85rem; } #syArchSt.ok { color: #15803d; font-weight: 600; }
   .bk-list { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; } .bk-list .row { font-size: .85rem; gap: 6px; } .bk-list .row button { padding: 2px 8px; font-size: .8rem; }
+  /* 🎄 Adventskalender (Tafelbaustein) */
+  .bw-adv { width: 100%; height: 100%; display: flex; flex-direction: column; gap: .5em; min-height: 0; container-type: size; padding: .2em .3em; font-size: clamp(12px, 2.4cqw, 34px); color: #1f2937; }
+  .bw-adv.empty { align-items: center; justify-content: center; text-align: center; gap: .6em; }
+  .bw-adv .adv-top { display: flex; align-items: center; gap: .6em; flex-wrap: wrap; } .bw-adv .adv-top b { font-size: 1.15em; color: #9f1d2b; }
+  .bw-adv .adv-top button { font-size: .8em; padding: .3em .7em; }
+  .adv-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(4, 1fr); gap: 1.4cqw; }
+  .adv-d { border-radius: 1.2cqw; border: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .1em; padding: 0; font-size: 1em; min-height: 0; transition: transform .15s; }
+  .adv-d b { font-size: 2.2em; line-height: 1; } .adv-d small { font-size: 1em; }
+  .adv-d.o { background: linear-gradient(150deg, #1f6b52, #2f8f6c); color: #fff; }
+  .adv-d.t { background: linear-gradient(150deg, #b91c1c, #e04848); color: #fff; box-shadow: 0 0 0 .25em #fcd34d, 0 0 2em rgba(252,211,77,.7); animation: advPulse 1.6s ease-in-out infinite; }
+  .adv-d.o.t { animation: none; }
+  .adv-d.z { background: repeating-linear-gradient(135deg, #f8f4ea 0 8px, #f1ebdd 8px 16px); color: #c9bfa8; border: 2px dashed #e0d5bd; cursor: default; }
+  .adv-d:not(.z):hover { transform: scale(1.05); }
+  @keyframes advPulse { 50% { transform: scale(1.06); } }
+  .adv-word { display: flex; gap: .3em; justify-content: center; flex-wrap: wrap; }
+  .adv-word span { width: 1.7em; height: 2em; border-radius: .35em; background: #f1efe8; display: grid; place-items: center; font-weight: 900; color: #1f6b52; font-size: 1.05em; }
+  .adv-word span.f { background: #fef3c7; box-shadow: inset 0 -3px 0 #f59e0b; }
+  .bw-adv.door .adv-body { flex: 1; min-height: 0; overflow: auto; padding-right: .3em; }
+  .bw-adv.door.anim .adv-body { animation: advOpen .7s ease-out; transform-origin: left center; }
+  @keyframes advOpen { from { transform: perspective(900px) rotateY(-75deg); opacity: 0; } to { transform: none; opacity: 1; } }
+  .adv-body h3 { margin: 0 0 .3em; font-size: 1.5em; color: #9f1d2b; } .adv-k { font-weight: 800; color: #9f1d2b; font-size: .85em; }
+  .adv-body p, .adv-prev p { margin: 0 0 .7em; line-height: 1.5; } .adv-body blockquote, .adv-prev blockquote { margin: 0 0 .7em; padding: .5em .8em; background: #fdf8ec; border-left: .25em solid #d6b45a; font-style: italic; border-radius: .3em; }
+  .adv-i { font-style: italic; color: #6b7280; }
+  b.adv-l { display: inline-block; min-width: 1.4em; text-align: center; background: #fef3c7; border: 2px solid #f59e0b; border-radius: .3em; color: #92400e; padding: 0 .2em; }
+  .adv-q { display: flex; flex-direction: column; gap: .4em; margin-top: .6em; padding: .7em; border-radius: .6em; background: #fff7ed; border: 1px solid #fed7aa; }
+  .adv-q > b { color: #9a3412; } .adv-q .adv-o { text-align: left; font-size: .95em; padding: .45em .7em; border-color: #fdba74; color: #1f2937; }
+  .adv-q .adv-o.on { background: #f59e0b; border-color: #f59e0b; color: #fff; } .adv-q .row button { font-size: .85em; } .adv-q .hint { font-size: .75em; }
+  .adv-sol { margin-top: .6em; padding: .6em .8em; border-radius: .6em; background: #ecfdf5; border: 1px solid #a7f3d0; } .adv-sol button { font-size: .8em; margin-top: .3em; }
+  #advDlg .cdlg { width: 760px; max-height: calc(100vh - 32px); overflow: auto; user-select: auto; }
+  .adv-ed-gen { display: grid; grid-template-columns: 2fr 1.4fr 1fr 1fr; gap: 8px; }
+  .adv-ed-doors { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; }
+  .adv-ed-d { padding: 6px 0; font-weight: 800; border-style: dashed; color: #9ca3af; } .adv-ed-d.f { border-style: solid; color: #1f6b52; background: #ecfdf5; } .adv-ed-d.on { background: #9f1d2b; border-color: #9f1d2b; color: #fff; }
+  .adv-ed-door { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 12px; background: #fafaf7; border: 1px solid #e5e7eb; }
+  .adv-ed-door details summary { cursor: pointer; font-weight: 700; color: var(--muted); } .adv-ed-door details > * + * { margin-top: 8px; }
+  .adv-prev { max-height: 260px; overflow: auto; padding: 10px; background: #fff; border-radius: 8px; margin-top: 6px; }
+  @media (max-width: 700px) { .adv-ed-gen { grid-template-columns: 1fr 1fr; } .adv-ed-doors { grid-template-columns: repeat(8, 1fr); } }
   .les-tab { width: 100%; border-collapse: collapse; font-size: 9.5pt; } .les-tab th, .les-tab td { border: 1px solid #cbd5e1; padding: 3px 6px; text-align: left; vertical-align: top; } .les-tab th { background: #f1f5f9; } .les-tab td.pre { white-space: pre-wrap; }
   #lesExp label { display: flex; flex-direction: column; gap: 2px; font-size: .85rem; } #lesExp .row2 { display: flex; gap: 8px; } #lesExp .row2 label { flex: 1; }
   @media print { .tt-les, .st-lesx { display: none !important; } .r-les .tt-les { display: block !important; } }
@@ -1910,7 +1946,7 @@
             <p class="hint" style="margin:2px 0 0">Jede Änderung wird sofort im Speicher dieser App auf dem iPad abgelegt und beim nächsten Start wieder geladen – ohne Datei. Die Daten verlassen das Gerät nicht. Mit „📤 Als Datei sichern“ machst du eine Sicherung (z. B. für den PC). Ausschalten löscht den Speicher der App auf diesem Gerät.</p>
           </div>
           <p class="hint">Eine Datei enthält alle Klassen mit Schülern, Regeln, Räumen, Verlauf und Diensten. Für „Zuletzt verwendet“ merkt sich der Browser nur die Verweise auf die Dateien, nicht deren Inhalt.</p>
-          <p class="hint" style="margin:0">Version 2026-12-23</p>
+          <p class="hint" style="margin:0">Version 2026-12-24</p>
         </div>
       </details>
       <details class="card" open id="bkCard">
@@ -2235,6 +2271,7 @@
 <button id="t2Fs" hidden title="Bildschirmfüllend">⛶ Vollbild</button>
 <div id="t2Lost" hidden>⚠️ Verbindung zum Hauptfenster getrennt – dieses Fenster schließen und im Klassenmanager erneut 🖥² antippen.</div>
 <div class="cdlg-back" id="ttVerDlg" hidden><div class="cdlg nc" style="width:600px"><div class="cdlg-title">📅 Stundenpläne mit „gültig ab“</div><div class="nc-body" id="ttVerBody"></div></div></div>
+<div class="cdlg-back" id="advDlg" hidden><div class="cdlg nc"><div class="cdlg-title">🎄 Adventskalender bearbeiten</div><div class="nc-body" id="advDlgBody"></div></div></div>
 <div class="cdlg-back" id="roleDlg" hidden><div class="cdlg nc" style="width:520px"><div class="cdlg-title">🎭 Rollen für die Gruppenarbeit</div><div class="nc-body" id="roleDlgBody"></div></div></div>
 <div class="cdlg-back" id="syDlg" hidden><div class="cdlg nc"><div class="cdlg-title">🎓 Schuljahreswechsel</div><div class="nc-body" id="syBody"></div></div></div>
 <div class="cdlg-back" id="homeDlg" hidden><div class="cdlg nc" style="width:560px"><div class="cdlg-title">🏠 Startseite anpassen</div><div class="nc-body" id="homeBody"></div></div></div>
@@ -9551,12 +9588,14 @@ function voteSort(on) { if (!VOTE) return; VOTE.sort = on === undefined ? !VOTE.
 function voteEnd() {
   if (!VOTE) return;
   VOTE.open = false;
+  if (VOTE.adv && typeof advVoteResult === 'function') advVoteResult(VOTE);
   vtSend({ t: 'closed' });
   vtIdle(true);
   renderVote();
 }
 // Frage schließen – die Runde (Verbindung der Kinder) bleibt für die nächste Frage bestehen
 function voteClose() {
+  if (VOTE && VOTE.adv && VOTE.open && typeof advVoteResult === 'function') advVoteResult(VOTE);
   if (VOTE) { if (VOTE.open) vtSend({ t: 'closed' }); VOTE = null; vtSend({ t: 'wait' }); vtIdle(true); }
   vtPopOpen = false;
   var f = $('voteFull');
@@ -11161,6 +11200,175 @@ Object.assign(BDX, {
 });
 
 
+/* =====================================================================
+   🎄 Adventskalender: Tafelbaustein + Anzeige im Hausaufgabenheft
+   c.adv = { title, from, to, show, word, doors: { n: { k, title, text, letter, q, opts, vfrom, vars, sol, chosen } }, opened: { n: Datum } }
+   Text: Absätze durch Leerzeile, „> “ = Zitat/Brief, **X** = hervorgehoben (Buchstabe des Lösungsworts)
+   ===================================================================== */
+const ADV_TPL = {"title": "Das Geheimnis des Weihnachtssterns", "from": "2026-12-01", "to": "2026-12-31", "show": true, "word": "LICHTERZAUBER", "doors": {"1": {"k": "story", "title": "Die Dose im Notenschrank", "text": "Am ersten Dezember fiel der erste Schnee des Jahres. Lemmi hatte die Klasse gebeten, im alten Musikraum den Notenschrank auszuräumen. Für die Weihnachtsfeier sollten Liederhefte her.\n\n„Hier liegt Staub von vor hundert Jahren“, stöhnte Sucuk und nieste dreimal hintereinander.\n\nJojo kniete vor dem untersten Fach. Ganz hinten, hinter vergilbten Blockflötenheften, ertastete sie etwas Kaltes. Eine Blechdose, rot und golden bemalt, mit einem verblassten Stern auf dem Deckel.\n\n„Leute, kommt mal her!“\n\nSofort drängten sich alle um sie. Hamudi versuchte, den Deckel aufzuhebeln, aber er klemmte. Erst als Mofa mit ihrem Lineal nachhalf, sprang er mit einem Quietschen auf.\n\nIn der Dose lag ein gefalteter Brief. Das Papier war gelb, die Schrift verschnörkelt. Lianchen las vor:\n\n> An die Klasse, die diese Dose findet! Wir sind die Klasse 7 von 1976. Jedes Jahr hat über dem Marktplatz der große Weihnachtsstern geleuchtet, bis er eines Tages verschwand. Wir haben seine Teile gefunden und gut versteckt. Wer den Stern vor Weihnachten wieder zum Leuchten bringt, wird eine Sternstunde erleben. Aber Vorsicht: Ihr schafft es nur gemeinsam.\n\n> Euer erster Hinweis: Wo viele Stimmen schweigen und trotzdem etwas erzählen, wartet das nächste Licht.\n\nUnter dem Brief klebte ein kleiner gelber Papierstern. In seiner Mitte stand ein einziger Buchstabe: **L**.\n\nEinen Moment war es ganz still. Dann sagte Andy langsam: „Den Stern kenne ich. Meine Oma erzählt immer davon. Der hing früher zwischen Kirchturm und Rathaus.“\n\n„Und jetzt hängt da seit Jahren nur ein leeres Kabel“, ergänzte Mylinchen.\n\nLemmi schaute auf die aufgeregten Gesichter und lächelte. „Den Brief heben wir gut auf. Morgen überlegen wir weiter.“\n\nAls die Klasse später über den Schulhof ging, war es schon fast dunkel. Lix blieb plötzlich stehen. Oben im alten Kirchturm, der seit Jahren verschlossen war, flackerte ein Licht. Dann war es wieder weg.", "letter": "L"}, "2": {"k": "riddle", "title": "Wer bin ich?", "text": "Ich habe Nadeln, aber ich nähe nicht.\nIch stehe im Wohnzimmer, aber ich setze mich nie.\nIm Sommer wohne ich draußen, im Dezember komme ich ins Haus und trage Kugeln und Lichter.\n\nWer bin ich?", "sol": "Der Christbaum (Weihnachtsbaum)"}, "3": {"k": "story", "title": "Drei Ideen", "text": "Seit zwei Tagen redete die Klasse von nichts anderem. In jeder Pause standen sie in einer Ecke des Schulhofs zusammen, die Köpfe dicht beieinander.\n\n„Ich hab das Licht wirklich gesehen“, sagte Lix zum zehnten Mal. „Ganz oben im Turm.“\n\n„Vielleicht ein Einbrecher“, meinte Mini Peak.\n\n„Oder jemand, der auch nach dem Stern sucht“, sagte Anni K. leise. Sie hatte den Brief mit nach Hause genommen und jede Zeile zehnmal gelesen. Jetzt hielt sie ihn gegen das helle Fenster. „Schaut mal.“\n\nIm Papier zeigte sich ein feines Wasserzeichen: ein Stern und darin ein schmaler Buchstabe. Ein **I**.\n\n„L und I“, murmelte Jurassic9. „Das ist bestimmt ein Lösungswort.“\n\n„Erst müssen wir den Hinweis verstehen“, sagte Melli. „Wo viele Stimmen schweigen und trotzdem etwas erzählen.“\n\nDie Ideen sprudelten nur so.\n\n„Die Schulbibliothek!“, rief Lenchen. „Bücher sind doch Stimmen, die schweigen. Und trotzdem erzählen sie Geschichten.“\n\n„Oder der Dachboden“, sagte Leandertaler. „Da oben liegt die alte Schulchronik mit Fotos von allen Klassen. Die Ehemaligen erzählen ja auch was, obwohl sie nicht reden.“\n\nLevi Ackermann schüttelte den Kopf. „Ihr denkt zu kompliziert. Die Orgel in der Kirche! Die Pfeifen sind Stimmen, die schweigen, bis jemand spielt. Und genau da war gestern das Licht.“\n\nAlle redeten durcheinander, bis Anni K. den Brief hochhielt. „Leute! Wir haben nur eine Chance, bevor es jemand anderes findet. Wir müssen uns einigen.“\n\nDie Klasse sah Lemmi an. Die Entscheidung lag bei ihnen.", "letter": "I", "opts": ["In der Schulbibliothek zwischen den alten Büchern", "Auf dem Dachboden bei der Schulchronik", "In der Kirche bei der Orgel"], "q": "Wo sucht die Klasse zuerst?"}, "4": {"k": "quiz", "title": "Wahr oder falsch?", "text": "Drei Weihnachtsfakten – aber stimmen sie auch?\n\n1. In Australien feiern viele Menschen Weihnachten am Strand, denn dort ist im Dezember Sommer.\n\n2. Den Adventskranz gibt es schon seit über 2000 Jahren.\n\n3. In Norwegen verstecken viele Familien an Heiligabend ihre Besen.", "sol": "1. **Wahr.** Auf der Südhalbkugel ist im Dezember Sommer.\n\n2. **Falsch.** Der erste Adventskranz entstand 1839 in Hamburg. Johann Hinrich Wichern wollte den Kindern in seinem Waisenhaus zeigen, wie lange es noch bis Weihnachten ist.\n\n3. **Wahr.** Nach einem alten Volksglauben fliegen in dieser Nacht Hexen umher und würden sonst die Besen stehlen."}, "5": {"k": "story", "title": "Der Sternschlüssel", "text": "Es war ein kleiner Schlüssel aus Messing. Sein Griff hatte die Form eines Sterns, und in den Bart war ein Buchstabe geprägt: **C**.\n\nAn dem Schlüssel hing ein Zettel an einer roten Schnur. Darauf stand:\n\n> Das erste Teil des Sterns schläft dort, wo es im Sommer kühl bleibt und im Winter niemand hingeht.\n\n„L, I, C“, zählte Melli auf. „Wir kommen voran.“\n\nDoch auf dem Heimweg wartete noch etwas anderes auf sie. Im frischen Schnee vor dem Schultor waren Fußspuren. Große Schuhe, ein langer Schritt. Sie führten nicht zur Straße, sondern quer über den Marktplatz. Direkt zum Kirchturm.", "letter": "C", "vfrom": 3, "vars": ["Am Freitag nach der sechsten Stunde schlichen sie in die Bibliothek. Es roch nach Papier und Heizungsluft. Anni R. lief die Regale ab und strich mit dem Finger über die Buchrücken. Ganz hinten, im Regal mit den ältesten Büchern, stand ein dicker roter Band: „Weihnachtsgeschichten aus aller Welt“. Auf dem Rücken klebte ein verblasster Papierstern.\n\n„Der passt zu unserem Brief“, flüsterte Nicklen. Er zog das Buch heraus. Es war schwerer, als es aussah. In der Mitte waren die Seiten ausgeschnitten, und in dem Loch lag etwas Glänzendes.", "Der Hausmeister schloss den Dachboden auf und brummte: „Zehn Minuten. Und nichts anfassen, was nicht euch gehört.“ Oben war es eiskalt. Coco fand die Kiste mit der Aufschrift „Chronik 1970–1980“. Zwischen den Jahrbüchern lag ein Foto: eine Klasse vor dem Weihnachtsbaum, darunter in Kugelschreiber „7. Klasse, 1976“.\n\n„Das sind die aus dem Brief!“, rief Sandro. Er drehte das Foto um. Mit Klebeband war auf der Rückseite etwas befestigt, etwas Kleines, Glänzendes.", "Die Kirchentür war schwer und knarrte. Drinnen war es still und dämmrig. Auf der Treppe zur Orgel entdeckte Jojo frische Wachstropfen. „Hier war vor kurzem jemand mit einer Kerze“, flüsterte sie.\n\nDie Orgel sah aus wie ein Wald aus silbernen Röhren. Levi Ackermann zählte die Pfeifen ab und stockte. Eine kleine Holzpfeife ganz am Rand hatte einen Stern eingeritzt. Vorsichtig hob er sie an. Darunter lag etwas Glänzendes."]}, "6": {"k": "info", "title": "Nikolaus", "text": "Heute ist der 6. Dezember, der Nikolaustag.\n\nDer heilige Nikolaus lebte vor etwa 1700 Jahren in Myra, einer Stadt in der heutigen Türkei. Er war Bischof und soll sein Vermögen an arme Menschen verschenkt haben. Eine Legende erzählt, dass er heimlich Goldstücke durch das Fenster armer Familien warf – und dass sie in Strümpfen landeten, die dort zum Trocknen hingen.\n\nDaher stellen Kinder bei uns am Abend vorher ihre Stiefel vor die Tür.\n\n**Wusstest du?** Aus dem Nikolaus wurde in Amerika „Santa Claus“ – der Name kommt vom niederländischen „Sinterklaas“."}, "7": {"k": "story", "title": "Der Handschuh am Turm", "text": "Am Montagmorgen wusste es die ganze Klasse: Es gab einen Schlüssel, einen neuen Hinweis und Spuren im Schnee.\n\n„Wo es im Sommer kühl bleibt und im Winter niemand hingeht“, las Coco noch einmal vor. „Ein Kühlschrank?“\n\n„Im Jahr 1976 versteckt man doch nichts im Kühlschrank“, sagte Sandro und grinste.\n\nAnni R. schnippte mit den Fingern. „Der alte Eiskeller! Hinter dem Sportplatz, im Hang. Früher hat die Brauerei dort das Eis für den Sommer gelagert. Mein Opa sagt, da war seit Jahren keiner mehr drin.“\n\n„Und die Tür hat ein altes Schloss“, sagte Nicklen leise. „Ich wette, da passt unser Schlüssel.“\n\nIn der großen Pause liefen sie zuerst zum Kirchturm. Die Fußspuren vom Freitag waren zugeschneit, aber an der Turmtür hing etwas an der Klinke: ein grauer Wollhandschuh, groß wie für eine Männerhand. Mini Peak drehte ihn um. Auf den Handrücken war mit rotem Garn ein Buchstabe gestickt: **H**.\n\n„Der ist nicht verloren gegangen“, sagte Leandertaler. „Den hat jemand hingehängt. Für uns.“\n\nIn diesem Moment knarrte es über ihnen. Hoch oben im Turm schloss sich ein Fensterladen. Alle starrten hinauf.\n\n„Da ist jetzt gerade jemand drin“, flüsterte Jojo.\n\nHamudi sah zum Sportplatz hinüber, wo der Hang mit dem Eiskeller lag. „Wenn der auch den Stern sucht, müssen wir schneller sein.“\n\n„Oder wir finden erst heraus, wer das ist“, sagte Coco.\n\nDie Pausenglocke läutete. Sie hatten genau bis zum Nachmittag Zeit, sich zu entscheiden.", "letter": "H", "opts": ["Sofort nach der Schule zum Eiskeller", "Erst den Turm beobachten", "Lemmi und den Hausmeister einweihen"], "q": "Wie geht die Klasse vor?"}, "8": {"k": "move", "title": "Rentier-Workout", "text": "Alle stehen auf – zwei Minuten Bewegung!\n\n1. **Rentier-Sprünge:** 10 Hampelmänner, dabei mit den Händen ein Geweih über dem Kopf formen.\n\n2. **Schlitten ziehen:** 20 Sekunden auf der Stelle laufen, die Knie hoch!\n\n3. **Schneeflocke:** Auf einem Bein stehen und langsam bis 10 zählen. Dann das andere Bein.\n\n4. **Weihnachtsmann im Kamin:** 5 Kniebeugen, ganz langsam nach unten und wieder hoch.\n\nUnd jetzt: tief durchatmen – weiter geht’s!"}, "9": {"k": "story", "title": "Im Eiskeller", "text": "Die Tür des Eiskellers war aus dunklem Holz und halb zugeweht. Andy wischte den Schnee vom Schloss. Der Sternschlüssel passte. Mit einem Knirschen sprang die Tür auf, und kalte Luft schlug ihnen entgegen.\n\nDrinnen führte eine steinerne Rampe nach unten. Sie war spiegelglatt gefroren. Ganz am Ende, in einer Nische, lag etwas unter einem alten Sack.\n\n„Da kommt keiner runter, ohne auszurutschen“, sagte Lenchen.\n\n„Einer allein nicht“, sagte Mylinchen. „Aber wir sind neunzehn.“\n\nSie bildeten eine Kette. Sucuk stemmte sich oben gegen den Türrahmen, Levi Ackermann hielt ihn am Arm, dann kamen Andy, Hamudi und alle anderen, Hand in Hand die Rampe hinunter. Ganz vorne hing Mofa, die Leichteste von allen. Sie streckte sich, so weit sie konnte.\n\n„Noch ein Stück!“, rief sie. Die Kette ächzte, Lianchen rutschte, Anni K. hielt sie fest. Dann hatte Mofa den Sack gepackt.\n\nOben im Tageslicht wickelten sie ihn aus. Es war ein großer Zacken aus Blech, gelb lackiert und voller kleiner Fassungen für Glühbirnen. Auf der Rückseite stand in weißer Farbe: „Teil 1 von 5“. Daneben ein einzelner Buchstabe: **T**.\n\n„Fünf Teile“, sagte Jojo. „Und wir haben erst eins.“\n\nNiemand bemerkte den alten Mann, der am Rand des Sportplatzes stand und ihnen zusah. Er lächelte. Dann zog er etwas aus seiner Manteltasche: einen zweiten Brief.", "letter": "T", "vfrom": 7, "vars": ["Kaum hatte es zum Schulschluss geläutet, rannten sie los. Der Schnee auf dem Sportplatz war unberührt. „Wir sind die Ersten“, keuchte Lix. Nur Melli blieb kurz stehen und sah zurück. Am Kirchturm stand das Fenster wieder offen.", "Eine halbe Stunde standen sie hinter der Schulhofmauer und froren. Dann ging die Turmtür auf. Ein alter Mann mit Laterne und nur einem Handschuh trat heraus, sah sich um und ging langsam in Richtung Sportplatz. „Der will auch zum Eiskeller“, zischte Jurassic9. Sie nahmen die Abkürzung über den Bolzplatz und waren vor ihm da.", "Lemmi hörte sich alles an, ohne ein einziges Mal zu unterbrechen. Dann sagte er nur: „Ich hole meine Jacke.“ Der Hausmeister brachte zwei Taschenlampen und ein langes Seil mit. „Da unten ist es glatt“, brummte er. „Ohne mich geht da keiner rein.“"]}, "10": {"k": "riddle", "title": "Emoji-Rätsel", "text": "Welche Weihnachtslieder sind gemeint?\n\n1. 🦌 🔴 👃\n\n2. 🔔 🔔 🔔\n\n3. 🌲 💚 🌲\n\n4. 🌙 🤫 🌙\n\n5. ⛄ ❄️ 🎶", "sol": "1. Rudolph, das Rentier mit der roten Nase\n\n2. Jingle Bells\n\n3. O Tannenbaum\n\n4. Stille Nacht\n\n5. Schneeflöckchen, Weißröckchen"}, "11": {"k": "story", "title": "Der zweite Brief", "text": "", "letter": "E", "q": "Wem trauen wir?"}, "12": {"k": "story", "title": "Nachts im Schulhaus", "text": "", "letter": "R", "vfrom": 11}, "13": {"k": "info", "title": "Lucia – das Lichterfest", "text": "Heute, am 13. Dezember, feiern die Menschen in Schweden das Luciafest.\n\nFrüh am Morgen, wenn es draußen noch dunkel ist, zieht ein Mädchen in einem weißen Kleid mit roter Schärpe durch das Haus. Auf dem Kopf trägt sie einen Kranz mit Kerzen. Hinter ihr gehen weitere Kinder in Weiß und singen. Es gibt Safranbrötchen, die „Lussekatter“ heißen.\n\nWarum gerade heute? Nach dem alten Kalender war der 13. Dezember früher der kürzeste Tag des Jahres. Lucia bringt das Licht in die dunkelste Zeit.\n\n**Wusstest du?** „Lucia“ kommt vom lateinischen Wort „lux“ – das heißt Licht."}, "14": {"k": "story", "title": "Der Mann mit der Laterne", "text": "", "letter": "Z", "q": "Was machen wir mit ihm?"}, "15": {"k": "riddle", "title": "Weihnachts-Kopfrechnen", "text": "Drei Aufgaben – rechnet im Kopf!\n\n1. Ein Rentier fliegt 120 Kilometer in einer Stunde. Wie weit kommt es in 15 Minuten?\n\n2. Ein Lebkuchen kostet 1,20 €. Wie viel kosten fünf Lebkuchen?\n\n3. Der Weihnachtsmann hat 8 Rentiere. Jedes bekommt 3 Karotten. Wie viele Karotten braucht er für eine ganze Woche?", "sol": "1. **30 Kilometer** (ein Viertel von 120)\n\n2. **6,00 €**\n\n3. **168 Karotten** (8 · 3 = 24 am Tag, 24 · 7 = 168)"}, "16": {"k": "story", "title": "In der Werkstatt", "text": "", "letter": "A", "vfrom": 14}, "17": {"k": "task", "title": "Wichtel-Aufgabe", "text": "Heute seid ihr alle Wichtel!\n\nSag deinem Sitznachbarn oder deiner Sitznachbarin etwas Nettes, das stimmt. Zum Beispiel, was du an ihr oder ihm magst oder wobei sie oder er dir schon einmal geholfen hat.\n\nUnd dann: Tauscht! Jetzt ist die andere Person dran.\n\n**Bonus:** Wer möchte, schreibt ein Kompliment für jemanden in der Klasse auf einen Zettel – ohne Namen darunter. Die Zettel sammeln wir in der Dose aus Türchen 1."}, "18": {"k": "story", "title": "Der große Plan", "text": "", "letter": "U", "q": "Wo soll der Stern leuchten?"}, "19": {"k": "story", "title": "Probelauf im Schnee", "text": "", "letter": "B", "vfrom": 18}, "20": {"k": "task", "title": "Zeichen-Challenge", "text": "Eine Aufgabe für zu Hause:\n\nZeichne einen Schneemann – aber **mit geschlossenen Augen!**\n\nEr soll haben: drei Kugeln, eine Karottennase, zwei Augen, einen Hut und einen Schal.\n\nErst wenn du fertig bist, darfst du die Augen öffnen. 😄\n\nBring dein Kunstwerk am Montag mit – wir machen eine kleine Ausstellung."}, "21": {"k": "story", "title": "Eine Überraschung", "text": "", "letter": "E", "q": "Was schenken wir ihm?"}, "22": {"k": "quiz", "title": "Weihnachten weltweit", "text": "Wisst ihr, wie anderswo gefeiert wird?\n\n1. In welchem Land bringt eine freundliche Hexe namens Befana den Kindern Geschenke?\n\n2. Wie heißt der Nikolaus in den Niederlanden?\n\n3. Was essen viele Familien in Japan an Weihnachten?", "sol": "1. **Italien** – die Befana kommt in der Nacht zum 6. Januar.\n\n2. **Sinterklaas** – er kommt am 5. Dezember mit dem Schiff aus Spanien.\n\n3. **Gebratenes Hähnchen** – oft sogar vom Schnellrestaurant, das ist dort eine beliebte Tradition."}, "23": {"k": "story", "title": "Die Sternstunde", "text": "", "letter": "R", "vfrom": 21}, "24": {"k": "story", "title": "Heiligabend", "text": ""}}};
+const ADV_K = { story: ['📖', 'Geschichte'], riddle: ['🧩', 'Rätsel'], quiz: ['❓', 'Quiz'], info: ['💡', 'Wissen & Brauch'], move: ['🤸', 'Bewegung'], task: ['🎁', 'Aufgabe'] };
+ui.adv = {};
+const advOf = (c = cls()) => (c && c.adv) || null;
+const advDate = (a, n) => addDays(a.from, n - 1);
+const advFree = d => weekdayIdx(new Date(d + 'T00:00')) >= 5 || !!freeDay(d);
+// Text des Türchens mit dem Zweig der Abstimmung: { intro, text }
+function advResolve(a, n) {
+  const d = a.doors[n] || {}, src = d.vfrom && a.doors[d.vfrom];
+  let intro = '', vt = '';
+  if (src && Number.isInteger(src.chosen) && (src.opts || [])[src.chosen]) { intro = 'Ihr habt entschieden: ' + src.opts[src.chosen] + '.'; vt = (d.vars || [])[src.chosen] || ''; }
+  return { intro, text: [vt, d.text || ''].filter(x => x.trim()).join('\n\n') };
+}
+function advFmt(t) {
+  return String(t || '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).map(p => {
+    const q = p.startsWith('>'), s = esc(q ? p.replace(/^>\s?/, '') : p).replace(/\*\*(.+?)\*\*/g, (m, x) => x.length <= 2 ? `<b class="adv-l">${x}</b>` : `<b>${x}</b>`).replace(/\n/g, '<br>');
+    return q ? `<blockquote>${s}</blockquote>` : `<p>${s}</p>`;
+  }).join('');
+}
+// Lösungswort: Buchstaben der Türchen in Reihenfolge, nur bis heute
+function advWord(a, upTo) {
+  const got = []; for (let n = 1; n <= 24; n++) { const d = a.doors[n]; const ds = advDate(a, n); if (d && d.letter && (ds < upTo || (ds === upTo && (advFree(ds) || (a.opened || {})[n])))) got.push(d.letter); }
+  return got;
+}
+// für die Schüler sichtbar: Text vorhanden, Tag erreicht; an Schultagen erst nach dem Öffnen an der Tafel (oder ab dem nächsten Tag)
+function advVisible(a, n, t) {
+  const d = a.doors[n]; if (!d || !(d.text || (d.vars || []).some(Boolean))) return false;
+  const ds = advDate(a, n); if (ds > t) return false;
+  return ds < t || advFree(ds) || !!(a.opened || {})[n];
+}
+function advPayload(c) {
+  const a = advOf(c), t = todayStr(); if (!a || !a.show || t < a.from || t > a.to) return null;
+  const ds = [];
+  for (let n = 1; n <= 24; n++) {
+    if (!advVisible(a, n, t)) continue;
+    const d = a.doors[n], r = advResolve(a, n), past = advDate(a, n) < t;
+    ds.push([n, d.k || 'story', d.title || '', r.intro, r.text, d.letter || '', d.opts && d.opts.length ? d.opts : 0, Number.isInteger(d.chosen) ? d.chosen : -1, d.q || '', past || (a.solOpen || {})[n] ? d.sol || '' : '']);
+  }
+  return { t: a.title || 'Adventskalender', w: (a.word || '').length, to: a.to, ds };
+}
+function advSetup(tpl) {
+  change(() => { const c = cls(); c.adv = tpl ? JSON.parse(JSON.stringify(ADV_TPL)) : { title: 'Adventskalender', from: (new Date().getFullYear()) + '-12-01', to: (new Date().getFullYear()) + '-12-31', show: false, word: '', doors: {} }; });
+}
+function advOpenDoor(it, n) {
+  const a = advOf(); if (!a) return;
+  const ds = advDate(a, n), t = todayStr();
+  if (ds > t) { setResult(`🎄 Türchen ${n} öffnet sich erst am ${fmtDW(ds)}. (Vorschau: ✎ Türchen bearbeiten)`, 'warn'); return; }
+  const first = ds === t && !(a.opened || {})[n];
+  if (ds === t && !(a.opened || {})[n]) change(() => { a.opened = a.opened || {}; a.opened[n] = t; }, { keepList: true });
+  ui.adv[it.id] = { n, anim: first };
+  if (first) playSound('glocke', 3);
+}
+function advVote(n) {
+  const a = advOf(), d = a && a.doors[n]; if (!d || !(d.opts || []).length) return;
+  if (VOTE && !window.confirm('Es läuft gerade eine Abstimmung. Diese beenden und die Abstimmung zum Türchen starten?')) return;
+  if (VOTE) voteClose();
+  if (voteStart({ type: 'list', q: d.q || 'Wie soll es weitergehen?', list: d.opts.join('\n') })) { VOTE.adv = { cid: cls().id, n }; }
+}
+// Ergebnis der Abstimmung ins Türchen übernehmen (bei Gleichstand von Hand wählen)
+function advVoteResult(v) {
+  if (!v || !v.adv) return; const c = state.classes.find(x => x.id === v.adv.cid), a = c && c.adv, d = a && a.doors[v.adv.n]; if (!d) return;
+  const cnt = vtCounts(v), mx = Math.max(...cnt); if (!mx) return;
+  const win = cnt.map((x, i) => x === mx ? i : -1).filter(i => i >= 0);
+  if (win.length > 1) { setResult(`🎄 Gleichstand bei Türchen ${v.adv.n} – bitte das Ergebnis im Türchen von Hand wählen.`, 'warn'); return; }
+  change(() => { d.chosen = win[0]; }, { keepList: true });
+  setResult(`🎄 Die Klasse hat entschieden: ${d.opts[win[0]]}`, 'ok');
+  v.adv = null; bdRefreshType('advent');
+}
+function bwAdvHtml(it) {
+  const a = advOf();
+  if (!a) return `<div class="bw-adv empty"><div style="font-size:3em">🎄</div><b>Adventskalender</b><div class="row" style="justify-content:center;flex-wrap:wrap"><button class="bd-ctl primary" data-av="tpl">Vorlage „Geheimnis des Weihnachtssterns“</button><button class="bd-ctl" data-av="empty">Leer beginnen</button></div></div>`;
+  const t = todayStr(), st = ui.adv[it.id] || {}, word = advWord(a, t), wl = (a.word || '').length;
+  const wordHtml = wl ? `<div class="adv-word">${Array.from({ length: wl }, (_, i) => `<span${word[i] ? ' class="f"' : ''}>${esc(word[i] || '')}</span>`).join('')}</div>` : '';
+  if (st.n && a.doors[st.n]) {
+    const n = st.n, d = a.doors[n], r = advResolve(a, n), k = ADV_K[d.k] || ADV_K.story, so = (a.solOpen || {})[n];
+    const opts = (d.opts || []).length ? `<div class="adv-q"><b>${esc(d.q || 'Wie soll es weitergehen?')}</b>${d.opts.map((o, i) => `<button class="bd-ctl adv-o${d.chosen === i ? ' on' : ''}" data-av="pick" data-i="${i}" title="Antippen = als Ergebnis festlegen">${i + 1} · ${esc(o)}</button>`).join('')}
+      <div class="row" style="flex-wrap:wrap">${VOTE && VOTE.adv && VOTE.adv.n === n ? `<button class="bd-ctl primary" data-av="vend">⏹ Abstimmung beenden</button>` : `<button class="bd-ctl primary" data-av="vote">🗳 Abstimmen (iPads)</button>`}<span class="hint">${Number.isInteger(d.chosen) ? '✓ entschieden – erscheint im nächsten Teil' : 'oder Ergebnis antippen'}</span></div></div>` : '';
+    const sol = d.sol ? `<div class="adv-sol">${so ? `<b>💡 Auflösung</b>${advFmt(d.sol)}` : ''}<button class="bd-ctl" data-av="sol">${so ? 'Auflösung verbergen' : '💡 Auflösung zeigen'}</button></div>` : '';
+    return `<div class="bw-adv door${st.anim ? ' anim' : ''}"><div class="adv-top"><button class="bd-ctl" data-av="back">◀ Alle Türchen</button><span class="adv-k">${k[0]} Türchen ${n} · ${esc(fmtDW(advDate(a, n)))}</span></div>
+      <div class="adv-body"><h3>${esc(d.title || '')}</h3>${r.intro ? `<p class="adv-i">${esc(r.intro)}</p>` : ''}${r.text ? advFmt(r.text) : '<p class="hint">Für dieses Türchen gibt es noch keinen Text (✎ Türchen bearbeiten).</p>'}${opts}${sol}</div>${wordHtml}</div>`;
+  }
+  let g = '';
+  for (let n = 1; n <= 24; n++) {
+    const d = a.doors[n], ds = advDate(a, n), k = d ? (ADV_K[d.k] || ADV_K.story)[0] : '';
+    const cl = ds > t ? 'z' : ds === t ? ((a.opened || {})[n] ? 'o t' : 't') : 'o';
+    g += `<button class="bd-ctl adv-d ${cl}" data-av="door" data-n="${n}" title="${esc(fmtDW(ds))}${d && d.title ? ' · ' + esc(d.title) : ''}"><b>${n}</b>${cl !== 'z' && k ? `<small>${k}</small>` : ''}</button>`;
+  }
+  return `<div class="bw-adv"><div class="adv-top"><b>🎄 ${esc(a.title || 'Adventskalender')}</b>${a.show ? '<span class="hint">📲 auch im Hausaufgabenheft</span>' : ''}</div><div class="adv-grid">${g}</div>${wordHtml}</div>`;
+}
+BD_TYPES.advent = { n: 'Adventskalender', i: '🎄', w: 56, h: 74, p: () => ({}) };
+BDX.advent = {
+  html: bwAdvHtml,
+  form: () => { const a = advOf(); return a ? `<p class="hint" style="margin:0">Kalender der Klasse ${esc(cls().name)}: „${esc(a.title || '')}“ · ${fmtD(a.from)} bis ${fmtD(a.to)}${a.show ? ' · erscheint im Hausaufgabenheft' : ''}</p><button type="button" class="primary" data-advedit="1">✎ Kalender und Türchen bearbeiten …</button>` : '<p class="hint" style="margin:0">Noch kein Kalender – auf dem Baustein „Vorlage“ oder „Leer beginnen“ antippen.</p>'; },
+  save: () => {},
+  ctl: (it, ctl, bw) => {
+    const a = ctl.dataset.av; if (!a) return false; const st = ui.adv[it.id] || {};
+    if (a === 'tpl' || a === 'empty') { advSetup(a === 'tpl'); if (a === 'empty') openAdvDlg(); }
+    if (a === 'door') advOpenDoor(it, +ctl.dataset.n);
+    if (a === 'back') ui.adv[it.id] = {};
+    if (a === 'vote') advVote(st.n);
+    if (a === 'vend') voteEnd();
+    if (a === 'pick') { const d = advOf().doors[st.n], i = +ctl.dataset.i; change(() => { d.chosen = d.chosen === i ? null : i; }, { keepList: true }); }
+    if (a === 'sol') { const av = advOf(); change(() => { av.solOpen = av.solOpen || {}; av.solOpen[st.n] = !av.solOpen[st.n]; }, { keepList: true }); }
+    if (ui.adv[it.id]) ui.adv[it.id].anim = ui.adv[it.id].anim && a === 'door';
+    bdRefreshType('advent');   // nach change() ist das Tafelbild neu aufgebaut – daher die aktuelle Anzeige suchen
+    return true;
+  }
+};
+document.addEventListener('click', e => { if (e.target.closest('[data-advedit]')) { e.preventDefault(); openAdvDlg(); } });
+
+/* ---- ✎ Kalender und Türchen bearbeiten ---- */
+let advEdN = 1;
+function openAdvDlg(n) { if (!advOf()) advSetup(false); if (n) advEdN = n; renderAdvDlg(); $('advDlg').hidden = false; }
+function renderAdvDlg() {
+  const a = advOf(); if (!a) return; const n = advEdN, d = a.doors[n] || { k: 'story', title: '', text: '' }, ds = advDate(a, n);
+  const doors = Array.from({ length: 24 }, (_, i) => i + 1).map(k => { const x = a.doors[k]; return `<button type="button" class="adv-ed-d${k === n ? ' on' : ''}${x && (x.text || (x.vars || []).some(Boolean)) ? ' f' : ''}" data-aen="${k}" title="${x && x.title ? esc(x.title) : 'leer'}">${k}</button>`; }).join('');
+  const prev = advResolve(a, n), vf = d.vfrom && a.doors[d.vfrom];
+  $('advDlgBody').innerHTML = `<div class="adv-ed-gen">
+      <label class="nc-name">Titel<input data-ag="title" value="${esc(a.title || '')}"></label>
+      <label class="nc-name">Lösungswort<input data-ag="word" value="${esc(a.word || '')}" placeholder="z. B. LICHTERZAUBER"></label>
+      <label class="nc-name">Türchen 1 am<input type="date" data-ag="from" value="${esc(a.from)}"></label>
+      <label class="nc-name">sichtbar bis<input type="date" data-ag="to" value="${esc(a.to)}"></label></div>
+    <label class="chk"><input type="checkbox" data-ag="show"${a.show ? ' checked' : ''}> 📲 Im Hausaufgabenheft der Schüler zeigen <span class="hint">– an Schultagen erst, wenn du das Türchen an der Tafel geöffnet hast; Wochenende/Ferien von selbst</span></label>
+    <div class="adv-ed-doors">${doors}</div>
+    <div class="adv-ed-door">
+      <div class="row" style="flex-wrap:wrap"><b>Türchen ${n} · ${esc(fmtDW(ds))}${advFree(ds) ? ' · daheim' : ' · an der Tafel'}</b><span class="spacer"></span>
+        <label>Art <select data-ad="k">${Object.entries(ADV_K).map(([k, v]) => `<option value="${k}"${(d.k || 'story') === k ? ' selected' : ''}>${v[0]} ${v[1]}</option>`).join('')}</select></label>
+        <label>Buchstabe <input data-ad="letter" value="${esc(d.letter || '')}" maxlength="2" style="width:46px;text-align:center"></label></div>
+      <label class="nc-name">Überschrift<input data-ad="title" value="${esc(d.title || '')}"></label>
+      <label class="nc-name">Text <span class="hint">(Absätze mit Leerzeile trennen · „&gt; “ am Absatzanfang = Brief/Zitat · **C** = Buchstabe hervorheben)</span><textarea data-ad="text" rows="9">${esc(d.text || '')}</textarea></label>
+      <details${(d.opts || []).length || d.vfrom ? ' open' : ''}><summary>🗳 Abstimmung und Zweige</summary>
+        <label class="nc-name">Frage am Ende<input data-ad="q" value="${esc(d.q || '')}" placeholder="Wie soll es weitergehen?"></label>
+        <label class="nc-name">Antwortmöglichkeiten (eine je Zeile, leer = keine Abstimmung)<textarea data-ad="opts" rows="3">${esc((d.opts || []).join('\n'))}</textarea></label>
+        <label class="nc-name">Dieser Teil hängt von der Abstimmung in Türchen … ab<select data-ad="vfrom"><option value="0">– keinem –</option>${Array.from({ length: n - 1 }, (_, i) => i + 1).filter(k => (a.doors[k] && (a.doors[k].opts || []).length)).map(k => `<option value="${k}"${+d.vfrom === k ? ' selected' : ''}>Türchen ${k}: ${esc(a.doors[k].q || a.doors[k].title || '')}</option>`).join('')}</select></label>
+        ${vf ? (vf.opts || []).map((o, i) => `<label class="nc-name">Anfang, wenn „${esc(o)}“ gewählt wurde<textarea data-ad="var" data-i="${i}" rows="4">${esc((d.vars || [])[i] || '')}</textarea></label>`).join('') + `<p class="hint" style="margin:0">Danach folgt für alle der Text oben. ${Number.isInteger(vf.chosen) ? `Gewählt wurde: <b>${esc(vf.opts[vf.chosen] || '')}</b>.` : 'Die Abstimmung steht noch aus.'}</p>` : ''}
+      </details>
+      <label class="nc-name">💡 Auflösung (bei Rätsel/Quiz, im Hausaufgabenheft ab dem nächsten Tag)<textarea data-ad="sol" rows="3">${esc(d.sol || '')}</textarea></label>
+      <details><summary>👁 Vorschau</summary><div class="adv-prev">${prev.intro ? `<p class="adv-i">${esc(prev.intro)}</p>` : ''}${advFmt(prev.text)}</div></details>
+    </div>
+    <div class="row"><button type="button" class="danger" data-adel="1">Kalender löschen</button><span class="spacer"></span><button type="button" class="primary" data-aok="1">Fertig</button></div>`;
+}
+function advEd(fn) { change(() => { const a = advOf(); fn(a); }, { keepList: true }); bdRefreshType('advent'); }
+$('advDlg').addEventListener('click', e => {
+  if (e.target === $('advDlg')) { $('advDlg').hidden = true; return; }
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.aen) { advEdN = +b.dataset.aen; renderAdvDlg(); return; }
+  if (b.dataset.aok) { $('advDlg').hidden = true; renderBoard(); return; }
+  if (b.dataset.adel) { if (!window.confirm('Den ganzen Adventskalender dieser Klasse löschen? (Mit ↶ rückgängig.)')) return; change(() => { delete cls().adv; }, { keepList: true }); $('advDlg').hidden = true; renderBoard(); }
+});
+$('advDlg').addEventListener('change', e => {
+  const t = e.target, g = t.dataset.ag, f = t.dataset.ad;
+  if (g) advEd(a => { a[g] = g === 'show' ? t.checked : g === 'word' ? t.value.trim().toUpperCase() : t.value; });
+  if (f) advEd(a => {
+    const d = a.doors[advEdN] = a.doors[advEdN] || { k: 'story', title: '', text: '' };
+    if (f === 'opts') { d.opts = t.value.split('\n').map(x => x.trim()).filter(Boolean); if (!d.opts.length) { delete d.opts; delete d.chosen; } }
+    else if (f === 'vfrom') { d.vfrom = +t.value || 0; if (!d.vfrom) delete d.vfrom; }
+    else if (f === 'var') { d.vars = d.vars || []; d.vars[+t.dataset.i] = t.value; }
+    else if (f === 'letter') d.letter = t.value.trim().toUpperCase();
+    else d[f] = t.value;
+  });
+  if (f === 'vfrom' || f === 'opts' || f === 'k' || g === 'from') renderAdvDlg();
+});
+
+
 /* ---------- 📡 Fernbedienung: Abhaken, Foto an die Tafel, Zeiger, Glücksrad, Klassenziel ---------- */
 RC.chkSel = null; RC.tlSel = null;
 // Zustand für die Fernbedienung (wird an rcState angehängt)
@@ -11719,7 +11927,7 @@ if (!T2.on) odStart().then(done => { if (!done) { autoOpenLast(); loadDevice(); 
    den Stand bei den Kindern nicht mehr – auch nicht, wenn sie tagelang offen war und dann aufwacht. */
 function pmUpdate(c) {
   if (T2.on) return;
-  const h = strHashKM(JSON.stringify([c.name, c.checks, c.exams, c.msgs, c.tt && { s: c.tt.subjects, sl: c.tt.slots, c: c.tt.cells, v: c.tt.vers, ch: c.tt.chg, ab: c.tt.ab, sat: c.tt.sat }, c.goals]));
+  const h = strHashKM(JSON.stringify([c.name, c.adv, c.checks, c.exams, c.msgs, c.tt && { s: c.tt.subjects, sl: c.tt.slots, c: c.tt.cells, v: c.tt.vers, ch: c.tt.chg, ab: c.tt.ab, sat: c.tt.sat }, c.goals]));
   if (c.pmH === h) return;
   c.pm = c.pmH == null && !c.pm ? (ui.fileSaved || Date.now()) : Date.now();   // erste Berechnung: Speicherzeit der Datei
   c.pmH = h; dirty = true; setTimeout(renderFileInfo, 0);
@@ -11766,6 +11974,7 @@ function buildPayload(o, c = cls()) {
   if (o.hw) P.hw = (c.checks || []).filter(k => k.kind === 'hw' && (!k.due || k.due >= today)).map(k => [k.id, k.subject || '', k.title || '', k.given || '', k.due || '', k.note || '']);
   if (o.ex) P.ex = (c.exams || []).filter(x => exEnd(x) >= today).map(x => { const a = [x.id, x.date, x.subject || '', x.title || '', x.note || '']; if (x.kind === 'ev') a.push('ev', x.end || '', x.time || ''); return a; });
   P.g = goalPayload(c) || [];
+  const av = advPayload(c); if (av) P.adv = av;   // 🎄 Adventskalender (nur geöffnete Türchen)
   if (o.ms) P.m = (c.msgs || []).filter(msgCurrent).map(m => m.fix ? [m.id, m.text, m.until || '', 1] : [m.id, m.text, m.until || '']);
   return P;
 }
